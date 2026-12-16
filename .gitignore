@@ -1,0 +1,8 @@
+# PyCharm settings
+.idea/
+
+# data files
+*.csv
+
+# Python cache
+__pycache__/
