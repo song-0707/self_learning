@@ -1,5 +1,6 @@
 import numpy as np
 from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
 
 rng = np.random.default_rng(0)
 X0 = rng.normal([0, 0], 1, (100, 2))
@@ -44,3 +45,34 @@ k = 5, acc=0.92
 k = 15, acc=0.90
 k = 51, acc=0.90
 """
+
+for k in [1, 3, 5, 15, 51]:
+    model = KNeighborsClassifier(n_neighbors=k)
+    model.fit(X_train, y_train)
+    pred = model.predict(X_test)
+    y_pred = knn_predict(X_train, y_train, X_test, k)
+    print(f"number of different prediction (k = {k}): {np.sum(pred != y_pred)}")
+    print(f"accuracy (k = {k}) = {model.score(X_test, y_test):.2f}", end="\n\n")
+
+"""
+number of different prediction (k = 1): 0
+accuracy (k = 1) = 0.88
+
+number of different prediction (k = 3): 0
+accuracy (k = 3) = 0.90
+
+number of different prediction (k = 5): 0
+accuracy (k = 5) = 0.92
+
+number of different prediction (k = 15): 0
+accuracy (k = 15) = 0.90
+
+number of different prediction (k = 51): 0
+accuracy (k = 51) = 0.90
+"""
+# k = 5 gives the best test accuracy (0.92).
+# k = 1 is lower because the prediction depends on only the single nearest point.
+# If that point is noise (a point of the other class lying nearby), the prediction is wrong.
+# So a small k is very sensitive to noise -> overfitting.
+# A very large k (e.g. 51) averages over too many points and blurs the boundary -> underfitting.
+# A medium k (here k = 5) balances the two.
